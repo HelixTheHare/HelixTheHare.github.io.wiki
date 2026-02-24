@@ -63,9 +63,7 @@ The geometric style used to render the corner curve. All three styles use the sa
 
 ## Visual Comparison
 
-![Corner-Style](https://github.com/user-attachments/assets/bf25fd4a-5867-4505-b639-5ebb9aaa3b71)
-
-*Chamfer style ignores the curve radius and instead cuts a diagonal equal to the Corner Size.*
+![Corner-Style](https://github.com/user-attachments/assets/bd268574-e9b7-43f3-addb-cb36cd4864fe)
 
 ---
 
