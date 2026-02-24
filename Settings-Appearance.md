@@ -48,15 +48,15 @@ The radius in pixels of the curved arc drawn where a wire changes direction. Thi
 | | |
 |---|---|
 | **Type** | `ECornerStyle` (enum) |
-| **Default** | `Smooth` |
+| **Default** | `Eased` |
 | **Condition** | Only visible when *Corner Size* > 0 |
 
 The geometric style used to render the corner curve. All three styles use the same Corner Size radius.
 
 | Value | Description |
 |---|---|
-| `Smooth` | Standard cubic Bézier arc. A gentle, organic-feeling curve. Closest to the default spline aesthetic. *(Default)* |
-| `Circular` | A geometrically precise quarter-circle arc. Produces a crisp, technical, schematic-diagram feel. |
+| `Eased` | Standard cubic Bézier arc. A gentle, organic-feeling curve. Closest to the default spline aesthetic. *(Default)* |
+| `Fillet` | A geometrically precise quarter-circle arc. Produces a crisp, technical, schematic-diagram feel. |
 | `Chamfer` | Cuts a straight diagonal line across the corner rather than curving. A sharp angled miter — industrial and clean. |
 
 ---
