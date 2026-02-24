@@ -66,8 +66,6 @@ For `Break` and `Jump` styles, the "passing under" wire receives the treatment (
 
 ## Visual Reference
 
-<img width="896" height="896" alt="Junction Style" src="https://github.com/user-attachments/assets/b466ee4b-def5-4cfe-a5a0-7472f2919322" />
-
 ---
 
 *Next: [Reroute Nodes](Settings-Reroute-Nodes)*
