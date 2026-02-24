@@ -32,7 +32,7 @@ If you're new to the plugin, here's a suggested order for exploring settings:
 
 ## Disabling for a Specific Graph Type
 
-If you want to use Gridline Blueprints in AnimGraph only but keep default routing in Blueprint event graphs (or vice versa), use the **Enable for Blueprint Graphs** toggle in [General Settings](Settings-General).
+If you want to use Gridline Blueprints in AnimGraph only but keep default routing in Blueprint event graphs (or vice versa), use the **Enable for Blueprint Graphs** and **Enable for Animation Graphs** toggle in [General Settings](Settings-General).
 
 To disable the plugin entirely without uninstalling it, use the **Enable Plugin** master toggle.
 
