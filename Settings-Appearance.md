@@ -63,8 +63,6 @@ The geometric style used to render the corner curve. All three styles use the sa
 
 ## Visual Comparison
 
-![Corner-Style](https://github.com/user-attachments/assets/bd268574-e9b7-43f3-addb-cb36cd4864fe)
-
 ---
 
 *Next: [Wire Spacing](Settings-Wire-Spacing)*
