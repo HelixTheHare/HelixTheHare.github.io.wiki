@@ -66,13 +66,7 @@ For `Break` and `Jump` styles, the "passing under" wire receives the treatment (
 
 ## Visual Reference
 
-```
-Break           Jump            Ring            Disc
-
-──  ──          ──╭──           ──○──           ──●──
-  |               |               |               |
-  |               |               |               |
-```
+<img width="1920" height="1080" alt="Junction Style" src="https://github.com/user-attachments/assets/7ab9d189-4b0a-41b5-87f4-5da278db8a98" />
 
 ---
 
