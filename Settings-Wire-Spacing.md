@@ -66,4 +66,10 @@ Before spacing:        After spacing (16px):
 
 ---
 
+## Visual Comparison
+
+
+
+---
+
 *Next: [Node Avoidance](Settings-Node-Avoidance)*
