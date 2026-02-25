@@ -41,6 +41,8 @@ The pixel distance maintained between adjacent parallel wire segments. Each addi
 
 ## How Wire Spacing Works
 
+<img align="right" width="400" src="https://github.com/user-attachments/assets/f2af0d08-81ca-47a0-a3c2-aacb1ffd53e1" alt="Wire Spacing"/>
+
 The spacing system groups wire segments that:
 1. Run along the same axis (both horizontal, or both vertical)
 2. Overlap in the perpendicular axis (i.e., they would visually collide)
@@ -48,11 +50,7 @@ The spacing system groups wire segments that:
 
 Each group is then assigned uniform offsets perpendicular to the wire direction, centered around the original shared position. The result is a "bundle" of evenly-spaced parallel wires instead of a stack.
 
-## Visual Representation
-
-![Wire-Spacing Full](https://github.com/user-attachments/assets/f2af0d08-81ca-47a0-a3c2-aacb1ffd53e1)
-
----
+<br clear="right"/>
 
 ## Tips
 
