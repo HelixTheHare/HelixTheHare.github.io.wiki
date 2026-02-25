@@ -48,13 +48,11 @@ The spacing system groups wire segments that:
 
 Each group is then assigned uniform offsets perpendicular to the wire direction, centered around the original shared position. The result is a "bundle" of evenly-spaced parallel wires instead of a stack.
 
-```
-Before spacing:        After spacing (16px):
+## Visual Comparison
 
-───────────────        ────────────────────  ↑ 16px
-───────────────   →    ────────────────────  ← center
-───────────────        ────────────────────  ↓ 16px
-```
+<img width="1154" height="1120" alt="Wire Spacing Toggle" src="https://github.com/user-attachments/assets/2d118bdc-7ad3-431d-9698-7fbd2f7ca747" />
+
+---
 
 ---
 
