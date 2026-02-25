@@ -48,9 +48,9 @@ The spacing system groups wire segments that:
 
 Each group is then assigned uniform offsets perpendicular to the wire direction, centered around the original shared position. The result is a "bundle" of evenly-spaced parallel wires instead of a stack.
 
-## Visual Comparison
+## Visual Representation
 
----
+![Wire-Spacing Full](https://github.com/user-attachments/assets/f2af0d08-81ca-47a0-a3c2-aacb1ffd53e1)
 
 ---
 
@@ -59,12 +59,6 @@ Each group is then assigned uniform offsets perpendicular to the wire direction,
 - **Wire spacing interacts with U-turn resolution.** Wires that need U-turns (backwards connections) have their spacing applied in a separate pass after U-turn heights are calculated.
 - **If spacing produces unexpected results** near complex node clusters, try increasing [Node Avoidance Padding](Settings-Node-Avoidance#avoidance-padding) to give the routing system more room before spacing runs.
 - Spacing is calculated **per draw call** and does not permanently modify wire data — changing the spacing value takes effect immediately on the next redraw.
-
----
-
-## Visual Representation
-
-![Wire-Spacing Full](https://github.com/user-attachments/assets/f2af0d08-81ca-47a0-a3c2-aacb1ffd53e1)
 
 ---
 
