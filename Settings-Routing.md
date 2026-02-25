@@ -29,8 +29,6 @@ Determines where the wire's vertical segment is anchored. This is the most visua
 
 ---
 
----
-
 ## Pin Length
 
 | | |
