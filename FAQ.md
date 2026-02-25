@@ -108,7 +108,7 @@ In large graphs, the routing pipeline runs per wire per frame. To reduce overhea
 
 ### Does this work with Animation Blueprints?
 
-Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy. The **Enable for Blueprint Graphs** toggle covers both Blueprint event/function graphs and AnimGraph editors.
+Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy.
 
 ### Does this work with [some other plugin]?
 
