@@ -66,7 +66,7 @@ For `Break` and `Jump` styles, the "passing under" wire receives the treatment (
 
 ## Visual Comparison
 
-![Junction-Style](https://github.com/user-attachments/assets/c209712e-5c69-48a4-96c0-1c524c9ef240)
+![Junction-Style](https://github.com/user-attachments/assets/3df7193b-8540-4ffc-bcdc-7ab346c1c815)
 
 ---
 
