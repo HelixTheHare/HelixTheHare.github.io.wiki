@@ -53,6 +53,7 @@ Animated **Dot** or **Pulse** indicators travel along wires to visualize data fl
 | Route wires around nodes | [Node Avoidance](Settings-Node-Avoidance) |
 | Change crossing wire style | [Junctions](Settings-Junctions) |
 | Hide reroute nodes | [Reroute Nodes](Settings-Reroute-Nodes) |
+| Use named, cross-graph wire taps | [Named Reroutes](Named-Reroutes) |
 | Add animated flow indicators | [Wire Animation](Settings-Wire-Animation) |
 | Understand how it works internally | [Architecture](Architecture) |
 | Troubleshoot a problem | [FAQ](FAQ) |
