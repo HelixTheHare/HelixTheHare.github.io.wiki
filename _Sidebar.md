@@ -12,7 +12,6 @@
 ---
 
 ### Settings Reference
-- [General](Settings-General)
 - [Routing](Settings-Routing)
 - [Appearance](Settings-Appearance)
 - [Wire Spacing](Settings-Wire-Spacing)
