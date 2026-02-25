@@ -23,6 +23,8 @@ Determines where the wire's vertical segment is anchored. This is the most visua
 **Which should I use?**
 `Destination` works well for most graphs. `Source` can be preferable when your output nodes have many connections fanning out — it keeps the divergence point close to the source.
 
+![Wire-Bias](https://github.com/user-attachments/assets/af017f6d-a634-4064-9541-bd628346a0b2)
+
 ---
 
 ## Pin Length
