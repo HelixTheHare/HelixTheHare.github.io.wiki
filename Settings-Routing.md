@@ -25,7 +25,7 @@ Determines where the wire's vertical segment is anchored. This is the most visua
 
 ## Visual Comparison
 
-![Wire-Bias](https://github.com/user-attachments/assets/af017f6d-a634-4064-9541-bd628346a0b2)
+![Wire-Bias](https://github.com/user-attachments/assets/3f63c986-17ea-4bff-a46d-bcbe5cbf3852)
 
 ---
 
