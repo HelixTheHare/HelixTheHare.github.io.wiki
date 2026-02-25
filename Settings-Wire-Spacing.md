@@ -68,7 +68,7 @@ Before spacing:        After spacing (16px):
 
 ## Visual Comparison
 
-
+![Wire-Spacing Full](https://github.com/user-attachments/assets/f2af0d08-81ca-47a0-a3c2-aacb1ffd53e1)
 
 ---
 
