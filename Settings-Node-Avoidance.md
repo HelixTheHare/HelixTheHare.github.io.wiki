@@ -78,7 +78,7 @@ The avoidance check runs after [Wire Spacing](Settings-Wire-Spacing) so that spa
 
 ## Visual Comparison
 
-![Node-Avoidance](https://github.com/user-attachments/assets/f5df817e-5554-4e87-95c3-91f07b3e3337)
+![Node-Avoidance](https://github.com/user-attachments/assets/30a83bff-9f41-4271-a7f3-46a0cce4f7b2)
 
 ---
 
