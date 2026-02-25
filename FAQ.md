@@ -104,11 +104,35 @@ In large graphs, the routing pipeline runs per wire per frame. To reduce overhea
 
 ---
 
-## Compatibility
+## Named Reroutes
+
+### I deleted a Declaration and now my Usage nodes show "Invalid Named Reroute."
+
+Deleting a Declaration orphans all its Usage nodes. You can either **undo** the deletion to restore the pair, right-click each Usage and choose **Convert to Reroute** to replace them individually with standard Reroute nodes, or simply delete the orphaned Usage nodes.
+
+### Why does my pasted Declaration have a different name?
+
+Each pasted Declaration is treated as a brand-new independent node and assigned a fresh GUID. If the pasted name already exists in the Blueprint, a numeric suffix is appended automatically to keep all Declaration names unique. This is intentional — it prevents ambiguity when both the original and the pasted copy are present in the same Blueprint.
+
+### Can a Named Reroute Declaration be referenced from a different Blueprint?
+
+No. Named Reroutes are scoped to a single Blueprint asset. The GUID resolution searches only the graphs belonging to the Blueprint that owns the Usage node. To share a value between Blueprints, use a Blueprint interface, function call, or variable.
+
+### The "Create Reroute Usage" context menu item is not appearing.
+
+Context menu extensions are registered when the plugin loads. If the menu items are missing, verify the plugin is enabled and try restarting the editor. If the issue persists on a Declaration node, check that the node's Details panel shows a valid `VariableGuid` — a missing GUID indicates a serialization problem with the asset.
+
+### Can I use Named Reroutes across function graphs and the event graph in the same Blueprint?
+
+Yes. Usage nodes search all graphs in the owning Blueprint when resolving their Declaration. A Declaration in the event graph can be referenced by a Usage in a function graph and vice versa.
+
+### Will Named Reroutes affect compiled Blueprint performance?
+
+No. During compilation, Usage nodes are fully expanded away: the compiler traces upstream to the real source pin and reconnects all consumers directly. Named Reroutes leave no trace in compiled Blueprint bytecode and have zero runtime overhead.
 
 ### Does this work with Animation Blueprints?
 
-Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy.
+Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy. The **Enable for Blueprint Graphs** toggle covers both Blueprint event/function graphs and AnimGraph editors.
 
 ### Does this work with [some other plugin]?
 
