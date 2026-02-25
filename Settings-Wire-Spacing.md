@@ -50,8 +50,6 @@ Each group is then assigned uniform offsets perpendicular to the wire direction,
 
 ## Visual Comparison
 
-<img width="1154" height="1120" alt="Wire Spacing Toggle" src="https://github.com/user-attachments/assets/2d118bdc-7ad3-431d-9698-7fbd2f7ca747" />
-
 ---
 
 ---
