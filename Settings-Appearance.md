@@ -63,7 +63,7 @@ The geometric style used to render the corner curve. All three styles use the sa
 
 ## Visual Comparison
 
-![Corner-Style](https://github.com/user-attachments/assets/499a1de7-6200-4bfd-a460-fc0265b864cf)
+![Corner-Style](https://github.com/user-attachments/assets/91880813-7641-4ece-b5ae-49660ce4d0c8)
 
 ---
 
