@@ -1,30 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Settings — Routing</h1>
-<p>Controls how wire paths are calculated — where bends occur, how far pin stubs extend, and how short wires are handled when orthogonal routing would produce an awkward result.</p>
-<blockquote>
-<p><strong>Location:</strong> Edit → Project Settings → Plugins → Gridline Blueprints → <strong>Routing</strong></p>
-</blockquote>
-<hr>
-<h2>Bend Position (<code>WirePathBias</code>)</h2>
-
-  |  
--- | --
-Type | EWirePathBias (enum)
-Default | Destination
-Determines where the wire's vertical segment is anchored. This is the most visually impactful routing setting. |  
-Value | Behavior
---- | ---
-Source | The horizontal stub extends from the output pin. The vertical drop happens near the source node, followed by a long horizontal run to the destination. Produces a left-heavy wire shape.
-Destination | The long horizontal run travels toward the input pin first. The vertical drop happens near the destination node. Produces more balanced, symmetric layouts. (Default)
-Which should I use? |  
-Destination works well for most graphs. Source can be preferable when your output nodes have many connections fanning out — it keeps the divergence point close to the source. |  
-
-
-<hr>
-<p><em>Next: <a href="https://claude.ai/chat/Settings-Appearance">Appearance Settings</a></em></p></body></html><!--EndFragment-->
-</body>
-</html># Settings — Routing
+# Settings — Routing
 Controls how wire paths are calculated — where bends occur, how far pin stubs extend, and how short wires are handled when orthogonal routing would produce an awkward result.
 > **Location:** Edit → Project Settings → Plugins → Gridline Blueprints → **Routing**
 ---
@@ -83,4 +57,4 @@ The routing style used for wires that fall below Short Wire Threshold.
 | **Condition** | Only applies when *Short Wire Threshold* > 0 |
 The pin stub length used when the Short Wire fallback is active. Typically set shorter than the main Pin Length since short wires need less visual breathing room.
 ---
-*Next: [[Appearance Settings](https://claude.ai/chat/Settings-Appearance)](Settings-Appearance)*
+*Next: [Appearance Settings](Settings-Appearance)*
