@@ -130,7 +130,7 @@ A brightness multiplier applied to the wire color at the peak of each pulse. Val
 
 ## Visual Comparison
 
-![Flow-Animation](https://github.com/user-attachments/assets/03f4dc70-6748-4fda-9aa9-39aec112e02f)
+![Flow-Animation](https://github.com/user-attachments/assets/cf5d55a3-35ca-4966-adcb-b270ff2ca302)
 
 ---
 
