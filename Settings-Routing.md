@@ -39,7 +39,7 @@ Length in pixels of the horizontal stub that extends from the anchor pin (as set
 
 ---
 
-## Spline Threshold
+## Short Wire Threshold
 
 | | |
 |---|---|
@@ -47,22 +47,39 @@ Length in pixels of the horizontal stub that extends from the anchor pin (as set
 | **Default** | `40` |
 | **Range** | 0 – 500 |
 
-When the straight-line distance between two connected pins is shorter than this value (in pixels), the wire uses standard spline routing instead of orthogonal gridline routing. Short connections at right-angles can look awkward with hard corners, so spline fallback produces a more natural result.
+When the straight-line distance between two connected pins is shorter than this value (in pixels), the wire uses the Short Wire Style instead of orthogonal gridline routing. Short connections at right-angles can look awkward with hard corners, so this fallback produces a more natural result.
 
 Set to **`0`** to always use orthogonal routing regardless of wire length.
 
 ---
 
-## Spline Pin Length
+## Short Wire Style
+
+| | |
+|---|---|
+| **Type** | `EShortWireStyle (enum)` |
+| **Default** | `Spline` |
+| **Condition** | Only applies when _Short Wire Threshold_ > 0 |
+
+The routing style used for wires that fall below Short Wire Threshold.
+
+| | |
+|---|---|
+| **`Spline`** | Uses a standard Bézier spline between the two pins — the same curved style as Unreal's default wire renderer. Produces a smooth, natural look for tight connections. (_Default_) |
+| **`Straight`** | Draws a single direct line between the output and input pins. Minimal and precise; best suited for adjacent nodes where there is no visual ambiguity. |
+
+---
+
+## Short Wire Pin Length
 
 | | |
 |---|---|
 | **Type** | `int32` |
 | **Default** | `14` |
 | **Range** | 0 – 64 |
-| **Condition** | Only applies when *Spline Threshold* > 0 |
+| **Condition** | Only applies when _Short Wire Threshold_ > 0 |
 
-The pin stub length used when the spline fallback is active (i.e., the wire is shorter than Spline Threshold). Typically set shorter than the main Pin Length since short splines need less visual breathing room.
+The pin stub length used when the Short Wire fallback is active. Typically set shorter than the main Pin Length since short wires need less visual breathing room.
 
 ---
 
