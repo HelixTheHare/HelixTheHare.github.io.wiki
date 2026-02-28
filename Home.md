@@ -60,4 +60,9 @@ Animated **Dot** or **Pulse** indicators travel along wires to visualize data fl
 
 ---
 
+## Acknowledgements
+A huge thank you to gnat and RabbitBig for their invaluable help beta testing Gridline Blueprints. Your feedback and patience in tracking down early bugs made this plugin what it is.
+
+---
+
 *Gridline Blueprints is an Editor-only module and has zero impact on packaged builds or runtime performance.*
