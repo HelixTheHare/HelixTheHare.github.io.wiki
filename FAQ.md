@@ -4,8 +4,6 @@ Common questions and troubleshooting steps.
 
 ---
 
-## Installation & Setup
-
 ### Will this affect my shipped game?
 
 No. Gridline Blueprints is an Editor-only module. It is completely excluded from packaged builds and has zero effect on runtime performance or behavior.
@@ -17,8 +15,6 @@ No. Gridline Blueprints is an Editor-only module. It is completely excluded from
 Ensure the plugin is enabled in Edit → Plugins → Gridline Blueprints and that Enable Plugin is checked in Project Settings. A full editor restart after enabling is recommended.
 
 ---
-
-## Routing & Wire Paths
 
 ### Wires are still overlapping even with Wire Spacing enabled.
 
@@ -32,23 +28,17 @@ Switch Avoidance Style from Complex to Simple. If that still produces unwanted r
 
 ---
 
-## Reroute Nodes
-
 ### How do I access hidden reroute nodes to move or delete them?
 
 Hover your mouse cursor over the wire near where the reroute node is placed. The node will appear and become selectable. You can also disable Hide Reroute Nodes temporarily to see all reroute nodes in the graph at once.
 
 ---
 
-## Junctions
-
 ### What are junctions and what styles are available?
 
 Junctions are visual indicators shown where two unrelated wires cross each other. There are four styles: Break (gap in the crossing wire), Jump (arc over the crossing), Ring (circle outline at the crossing), and Disc (filled circle). You can adjust the Junction Size (8–32px) to match your preference.
 
 ---
-
-## Named Reroutes
 
 ### I deleted a Declaration and now my Usage nodes show "Invalid Named Reroute."
 
