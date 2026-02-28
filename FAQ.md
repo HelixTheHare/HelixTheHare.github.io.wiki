@@ -10,6 +10,18 @@ No. Gridline Blueprints is an Editor-only module. It is completely excluded from
 
 ---
 
+### Does this work with Animation Blueprints?
+
+Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy. The **Enable for Blueprint Graphs** toggle covers both Blueprint event/function graphs and AnimGraph editors.
+
+---
+
+### Does this work with [some other plugin]?
+
+See [Compatibility — Other Editor Plugins](Compatibility#other-editor-plugins). Plugins that replace the Blueprint drawing policy may conflict. Plugins that only modify node appearance or add new node types are generally fully compatible.
+
+---
+
 ### My wires look the same after installing. What's wrong?
 
 Ensure the plugin is enabled in Edit → Plugins → Gridline Blueprints and that Enable Plugin is checked in Project Settings. A full editor restart after enabling is recommended.
@@ -57,15 +69,5 @@ No. Named Reroutes are scoped to a single Blueprint asset. The GUID resolution s
 ### Can I use Named Reroutes across function graphs and the event graph in the same Blueprint?
 
 Yes. Usage nodes search all graphs in the owning Blueprint when resolving their Declaration. A Declaration in the event graph can be referenced by a Usage in a function graph and vice versa.
-
-### Does this work with Animation Blueprints?
-
-Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy. The **Enable for Blueprint Graphs** toggle covers both Blueprint event/function graphs and AnimGraph editors.
-
-### Does this work with [some other plugin]?
-
-See [Compatibility — Other Editor Plugins](Compatibility#other-editor-plugins). Plugins that replace the Blueprint drawing policy may conflict. Plugins that only modify node appearance or add new node types are generally fully compatible.
-
----
 
 *Have a question not answered here? Please open an issue on the [GitHub repository](../../issues).*
