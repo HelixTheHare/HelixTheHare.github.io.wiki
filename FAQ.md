@@ -56,12 +56,18 @@ Flow animation forces a redraw on every tick for animated wires. In very large g
 
 Deleting a Declaration orphans all its Usage nodes — they will display a black title bar and the label "Invalid Named Reroute." You can either undo the deletion to restore the Declaration, right-click each Usage and choose Convert to Reroute to replace them individually with standard Reroute nodes, or simply delete the orphaned Usage nodes.
 
+---
+
 ### Can a Named Reroute Declaration be referenced from a different Blueprint?
 
 No. Named Reroutes are scoped to a single Blueprint asset. The GUID resolution searches only the graphs belonging to the Blueprint that owns the Usage node. To share a value between Blueprints, use a standard Blueprint interface, function call, or variable.
 
+---
+
 ### Can I use Named Reroutes across function graphs and the event graph in the same Blueprint?
 
 Yes. Usage nodes search all graphs in the owning Blueprint when resolving their Declaration. A Declaration in the event graph can be referenced by a Usage in a function graph and vice versa.
+
+---
 
 *Have a question not answered here? Please open an issue on the [GitHub repository](../../issues).*
