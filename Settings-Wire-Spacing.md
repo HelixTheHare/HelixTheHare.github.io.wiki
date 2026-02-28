@@ -41,7 +41,7 @@ The pixel distance maintained between adjacent parallel wire segments. Each addi
 
 ## How Wire Spacing Works
 
-<img align="right" width="400" src="https://github.com/user-attachments/assets/e72410bb-0836-4f5f-91e0-4c58ca468e8e" alt="Wire Spacing"/>
+<img align="right" width="400" src="https://github.com/user-attachments/assets/22385b40-755e-4eeb-8e4f-aa4b2f692488" alt="Wire Spacing"/>
 
 The spacing system groups wire segments that:
 1. Run along the same axis (both horizontal, or both vertical)
