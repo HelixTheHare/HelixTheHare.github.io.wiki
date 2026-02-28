@@ -34,19 +34,25 @@ Hover your mouse cursor over the wire near where the reroute node is placed. The
 
 ---
 
+### Does flow animation impact editor performance?
+
+Flow animation forces a redraw on every tick for animated wires. In very large graphs, using SelectedOnly as the Animated Wire Types setting limits this to wires near the currently selected node, which substantially reduces overhead.
+
+---
+
 ### What are junctions and what styles are available?
 
 Junctions are visual indicators shown where two unrelated wires cross each other. There are four styles: Break (gap in the crossing wire), Jump (arc over the crossing), Ring (circle outline at the crossing), and Disc (filled circle). You can adjust the Junction Size (8–32px) to match your preference.
 
 ---
 
-### I deleted a Declaration and now my Usage nodes show "Invalid Named Reroute."
+### I deleted a Declaration and now my Usage nodes are broken. What do I do?
 
-Deleting a Declaration orphans all its Usage nodes. You can either **undo** the deletion to restore the pair, right-click each Usage and choose **Convert to Reroute** to replace them individually with standard Reroute nodes, or simply delete the orphaned Usage nodes.
+Deleting a Declaration orphans all its Usage nodes — they will display a black title bar and the label "Invalid Named Reroute." You can either undo the deletion to restore the Declaration, right-click each Usage and choose Convert to Reroute to replace them individually with standard Reroute nodes, or simply delete the orphaned Usage nodes.
 
 ### Can a Named Reroute Declaration be referenced from a different Blueprint?
 
-No. Named Reroutes are scoped to a single Blueprint asset. The GUID resolution searches only the graphs belonging to the Blueprint that owns the Usage node. To share a value between Blueprints, use a Blueprint interface, function call, or variable.
+No. Named Reroutes are scoped to a single Blueprint asset. The GUID resolution searches only the graphs belonging to the Blueprint that owns the Usage node. To share a value between Blueprints, use a standard Blueprint interface, function call, or variable.
 
 ### Can I use Named Reroutes across function graphs and the event graph in the same Blueprint?
 
