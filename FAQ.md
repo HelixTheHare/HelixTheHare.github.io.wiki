@@ -24,7 +24,10 @@ Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy.
 
 ### Does this work with Blueprint Assist?
 
-Yes, but if wires seems to route incorrectly, then you might need to increase Blueprint Parameter Padding in Blueprint Assist: Go to Edit → Editor Preferences → Blueprint Assist Formatting → Blueprint Formatting → Blueprint Parameter Padding. If there are still issues then also increase the Short Wire Threshold in Gridline Blueprints: Go to Editor Preferences → Plugins → Gridline Blueprints → Routing → Short Wire Threshold
+Yes, but Gridline Blueprints requires some space to function properly so if wires seems to route incorrectly, then do the following:
+
+* Increase Blueprint Parameter Padding in Blueprint Assist: Go to Edit → Editor Preferences → Blueprint Assist Formatting → Blueprint Formatting → Blueprint Parameter Padding.
+* Increase the Short Wire Threshold in Gridline Blueprints: Go to Editor Preferences → Plugins → Gridline Blueprints → Routing → Short Wire Threshold
 
 ---
 
