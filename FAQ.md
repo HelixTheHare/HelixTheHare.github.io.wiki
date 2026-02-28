@@ -10,21 +10,21 @@ No. Gridline Blueprints is an Editor-only module. It is completely excluded from
 
 ---
 
-### Does this work with Animation Blueprints?
-
-Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy. The **Enable for Blueprint Graphs** toggle covers both Blueprint event/function graphs and AnimGraph editors.
-
----
-
-### Does this work with [some other plugin]?
-
-See [Compatibility — Other Editor Plugins](Compatibility#other-editor-plugins). Plugins that replace the Blueprint drawing policy may conflict. Plugins that only modify node appearance or add new node types are generally fully compatible.
-
----
-
 ### My wires look the same after installing. What's wrong?
 
 Ensure the plugin is enabled in Edit → Plugins → Gridline Blueprints and that Enable Plugin is checked in Project Settings. A full editor restart after enabling is recommended.
+
+---
+
+### Does this work with Animation Blueprints?
+
+Yes. Gridline Blueprints hooks into the base AnimGraph drawing policy.
+
+---
+
+### Does this work with Blueprint Assist?
+
+Yes, but if wires seems to route incorrectly, then you might need to increase Blueprint Parameter Padding in Blueprint Assist: Go to Edit → Editor Preferences → Blueprint Assist Formatting → Blueprint Formatting → Blueprint Parameter Padding. If there are still issues then also increase the Short Wire Threshold in Gridline Blueprints: Go to Editor Preferences → Plugins → Gridline Blueprints → Routing → Short Wire Threshold
 
 ---
 
@@ -49,12 +49,6 @@ Hover your mouse cursor over the wire near where the reroute node is placed. The
 ### Does flow animation impact editor performance?
 
 Flow animation forces a redraw on every tick for animated wires. In very large graphs, using SelectedOnly as the Animated Wire Types setting limits this to wires near the currently selected node, which substantially reduces overhead.
-
----
-
-### What are junctions and what styles are available?
-
-Junctions are visual indicators shown where two unrelated wires cross each other. There are four styles: Break (gap in the crossing wire), Jump (arc over the crossing), Ring (circle outline at the crossing), and Disc (filled circle). You can adjust the Junction Size (8–32px) to match your preference.
 
 ---
 
