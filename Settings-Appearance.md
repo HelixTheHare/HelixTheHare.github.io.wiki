@@ -91,7 +91,7 @@ For example, with a Corner Size of 8 and a threshold of 2.0, any vertical segmen
 | **Default** | `Spline` |
 | **Condition** | Only visible when *Corner Size* > 0 |
 
-The rendering style used when a vertical segment falls below the **Short Vertical Threshold**.
+The rendering style used when a vertical segment falls below the **Tight Turn Threshold**.
 
 - **`Spline`** — Replaces the tight turn with a smooth cubic Bézier spline between the two horizontal stubs. Blends naturally with the rest of the wire. *(Default)*
 - **`Straight`** — Replaces the tight turn with a single direct diagonal line between the two horizontal stubs. Clean and minimal; more angular in appearance.
