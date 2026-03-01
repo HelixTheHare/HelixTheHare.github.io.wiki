@@ -43,7 +43,7 @@ Gridline Blueprints is a purely editor-side Unreal Engine plugin that replaces t
 - **Settings Location:** Edit → Project Settings → Plugins → Gridline Blueprints
 - **Created by:** HelixTheHare
 
+---
+
 ## Acknowledgements
 A huge thank you to gnat and RabbitBig for their invaluable help beta testing Gridline Blueprints. Your feedback and patience in tracking down bugs and suggesting new features made this plugin what it is.
-
----
