@@ -84,7 +84,7 @@ For example, with a Corner Size of 8 and a threshold of 2.0, any vertical segmen
 
 ---
 
-## Short Vertical Style
+## Tight Turn Style
 | | |
 |---|---|
 | **Type** | `ETightTurnStyle` (enum) |
