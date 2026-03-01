@@ -1,56 +1,58 @@
 # Installation
 
----
-
-## From Fab Marketplace
-
-**1. Purchase and download**
-After purchasing Gridline Blueprints on Fab, it will appear in your Epic Games Library under the **Vault** section.
-
-**2. Add to your project**
-Click **"Add to Project"** next to the plugin entry in your Library. Select your target project and the engine version you're using.
-
-**3. Enable the plugin**
-Inside your project, navigate to **Edit → Plugins**, search for **Gridline Blueprints**, and ensure the checkbox is enabled.
-
-**4. Restart the editor**
-When prompted, restart the editor. The plugin activates automatically on startup — no additional configuration is required.
+This page covers how to install and enable Gridline Blueprints in your Unreal Engine project.
 
 ---
 
-## Manual Installation
+## Step 1 — Acquire the Plugin
 
-**1. Copy the plugin folder**
-Copy the `GridlineBlueprints/` directory into your project's `Plugins/` folder. Create the `Plugins/` directory at your project root if it doesn't already exist.
+Purchase and download Gridline Blueprints from **Fab** via the Epic Games Launcher. Once purchased, the plugin will appear in your Fab Library inside the launcher.
+
+---
+
+## Step 2 — Install to Engine or Project
+
+**Option A — Engine Install (Recommended)**
+
+In the Epic Games Launcher, open your Fab Library, locate Gridline Blueprints, and click **Install to Engine**. Select your target engine version (5.6 or 5.7).
+
+**Option B — Project-Local Install**
+
+Copy the `GridlineBlueprints` folder directly into your project's `Plugins/` directory. This makes the plugin available only to that project and keeps it under source control alongside your project files.
+
+---
+
+## Step 3 — Enable the Plugin
+
+1. Open your project in the Unreal Editor.
+2. Go to **Edit → Plugins**.
+3. Search for **Gridline Blueprints** under the Blueprint category.
+4. Check the **Enable** checkbox.
+
+> **Note:** The editor will prompt you to restart. Save your work and click **Restart Now**.
+
+---
+
+## Step 4 — Verify the Plugin is Active
+
+After the restart, open any Blueprint. Wires should now route orthogonally with right-angle bends. If they still appear as curved splines, check the following:
+
+- Confirm **Enable Plugin** is checked in **Edit → Project Settings → Plugins → Gridline Blueprints**.
+- Ensure you installed the plugin version that matches your engine (5.6 vs 5.7).
+- Try a full editor restart if you only toggled the setting without restarting.
+
+See the [FAQ](FAQ) for additional troubleshooting.
+
+---
+
+## Step 5 — Configure Settings
+
+All plugin settings are located at:
 
 ```
-YourProject/
-  Plugins/
-    GridlineBlueprints/       ← place it here
-      GridlineBlueprints.uplugin
-      Source/
-        ...
+Edit → Project Settings → Plugins → Gridline Blueprints
 ```
 
-**2. Regenerate project files**
-Right-click your `.uproject` file and select **"Generate Visual Studio project files"** (Windows) or the equivalent for your IDE.
+Settings are stored in `EditorPerProjectUserSettings` and are saved per-user. They are **not** committed to source control by default, so each team member can configure their own preferences independently.
 
-**3. Build and launch**
-Open the solution and build. The plugin will compile automatically as part of the editor build.
-
-**4. Enable if needed**
-If the plugin isn't active after launching, go to **Edit → Plugins → Gridline Blueprints** and enable it there.
-
----
-
-## Notes
-
-> **Editor-Only Module**
-> Gridline Blueprints is an Editor-only module. It does not add any runtime overhead, is stripped automatically from shipping builds, and will never affect your packaged game's performance or behavior.
-
-> **Settings Location**
-> Plugin settings are stored per-project in `Config/DefaultEditorPerProjectUserSettings.ini`. They are user-local by default and will not affect teammates' setups unless that file is committed to source control.
-
----
-
-*Next: [Quick Start](Quick-Start)*
+See the [Features](Features) page for a full reference of every available setting.
