@@ -61,6 +61,43 @@ The geometric style used to render the corner curve. All three styles use the sa
 
 ---
 
+## Tight Turn Threshold
+
+| | |
+|---|---|
+| **Type** | `float` |
+| **Default** | `2.0` |
+| **Range** | 2-16 |
+| **Condition** | Only visible when *Corner Size* > 0 |
+
+A multiplier that determines when a vertical segment is considered too short for normal corner rendering. If a vertical segment's length is less than **Corner Size × this value**, the entire segment — both corners included — is replaced with the style set in **Short Vertical Style** instead.
+
+For example, with a Corner Size of 8 and a threshold of 2.0, any vertical segment shorter than 16 px is treated as a tight turn.
+
+| Value | Effect |
+|---|---|
+| `2.0` | Triggers on segments shorter than Corner Size × 2 *(Default)* |
+| `4.0` | More aggressive — catches longer vertical segments |
+| `16.0` | Maximum — nearly all short vertical segments are replaced |
+
+> **Why this exists:** When a vertical segment is very short, both corners compete for the same space and overlap. Rather than rendering corrupt or clipped geometry, Gridline Blueprints replaces the segment entirely with a cleaner alternative.
+
+---
+
+## Short Vertical Style
+| | |
+|---|---|
+| **Type** | `ETightTurnStyle` (enum) |
+| **Default** | `Spline` |
+| **Condition** | Only visible when *Corner Size* > 0 |
+
+The rendering style used when a vertical segment falls below the **Short Vertical Threshold**.
+
+- **`Spline`** — Replaces the tight turn with a smooth cubic Bézier spline between the two horizontal stubs. Blends naturally with the rest of the wire. *(Default)*
+- **`Straight`** — Replaces the tight turn with a single direct diagonal line between the two horizontal stubs. Clean and minimal; more angular in appearance.
+
+---
+
 ## Visual Comparison
 
 ![Corner-Style](https://github.com/user-attachments/assets/91880813-7641-4ece-b5ae-49660ce4d0c8)
