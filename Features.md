@@ -66,6 +66,10 @@ Visual style of the wires — thickness, corner shape, and handling of tight ver
 
 ---
 
+![Corner-Style](https://github.com/user-attachments/assets/ecbbb113-803c-409d-822f-69e7f210eada)
+
+---
+
 ## Wire Spacing
 
 When multiple wires share the same axis and overlap spatially, Wire Spacing offsets them perpendicular to their direction so each wire remains individually visible.
