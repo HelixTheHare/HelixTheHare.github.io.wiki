@@ -1,158 +1,122 @@
 # Named Reroutes
 
-Named Reroutes are a two-node system for tagging a wire with a persistent name and color, then re-tapping that same value from anywhere in the Blueprint — including across different graphs. Where a standard Reroute node is an anonymous waypoint, a Named Reroute is a *named value tap*: one Declaration captures the value, and any number of Usage nodes read it back.
+Named Reroutes let you label a wire value once — the **Declaration** — and consume it from any number of **Usage** nodes anywhere in the same Blueprint, eliminating long wires that span large graph areas.
 
 ---
 
-## The Two-Node Pattern
+## Overview
 
-| Node | Pins | Role |
-|---|---|---|
-| **Declaration** | Input + Output | Captures the value and assigns it a name and color |
-| **Usage** | Output only | Re-exposes the captured value at any other point in the graph |
+A standard Reroute (Knot) node is a passthrough: it simply bends a wire. A **Named Reroute** pair goes further — the Declaration captures the value at the source and gives it a name; Usage nodes re-emit that value from anywhere in the Blueprint without any physical wire connecting them.
 
-```
-[Source Node] ──► [Declaration: MyValue] ──► (continues as normal wire)
-                         │
-                         ▼ (via GUID)
-              [Usage: MyValue] ──► [Destination A]
-              [Usage: MyValue] ──► [Destination B]
-              [Usage: MyValue] ──► [Destination C]  ← different graph
-```
+This is especially useful for:
+- Values that are consumed in many places across a large graph
+- Keeping function graphs and event graphs readable when passing results between them
+- Replacing long diagonal wires that cross many unrelated nodes
 
-A **Declaration** node has both an input pin (where the source value enters) and an output pin. A **Usage** node exposes only an output pin — it reads the value captured by its paired Declaration and makes it available at that point in the graph. Each pair is linked by a stable GUID that survives renaming, copy/paste, undo, and Blueprint recompilation.
+Named Reroutes are **scoped to a single Blueprint** — they cannot be referenced across Blueprint assets.
 
 ---
 
-## Adding Named Reroutes
+## Declaration Node
 
-**1. Place a Declaration**
-Right-click in any Blueprint graph and search for **"Add Named Reroute Declaration"**. The node is placed with a default name (`Name`) and a blue title color. Connect a wire to the input pin to capture the value.
+A `UK2Node_NamedRerouteDeclaration` node has one input pin and one output pin, identical in layout to a standard Reroute node, distinguished by a colored title bar bearing the reroute's name.
 
-**2. Rename it**
-Double-click the node title to rename it inline, or open the **Details** panel and edit the **Name** property. Names are automatically validated to be unique within the Blueprint — a numeric suffix is appended if a conflict exists.
+### Properties
 
-**3. Change the color**
-In the **Details** panel, click the **Node Color** swatch. All Usage nodes sharing this Declaration update their title color immediately.
+| Property | Description |
+|----------|-------------|
+| **Name** | Displayed on the node title bar and used to identify the reroute in Usage node spawners. Names are enforced to be unique within the Blueprint — a numeric suffix is appended automatically if a conflict is detected. |
+| **Node Color** | The color of the title bar. Both the Declaration and all its Usage nodes share this color for visual grouping. |
 
-**4. Create a Usage**
-Right-click the Declaration and choose **Create Reroute Usage**, or search for the Declaration's name in the action menu of any target graph. The Usage node appears with only an output pin — wire it to any input that needs the value.
+### Type Inference
+
+The Declaration's input pin drives type resolution for the entire reroute group:
+
+1. If the input is connected to a typed pin, that type is propagated to the output pin and to all Usage nodes.
+2. If the input is unconnected but a Usage's output is connected to a typed consumer, the type propagates back to the Declaration.
+3. If no type information is available anywhere, all pins reset to `Wildcard`.
+
+### Jump to Definition
+
+Double-clicking a Declaration (or using **Jump to Definition** from the context menu) opens the **Find Results** panel filtered to all Usage nodes of that name within the Blueprint.
+
+---
+
+## Usage Node
+
+A `UK2Node_NamedRerouteUsage` node has one visible output pin and one hidden structural input pin. The structural pin links the Usage to the Declaration's output for type inference and is never shown in the graph.
+
+### Placing a Usage Node
+
+Right-click anywhere in the graph and search for the Declaration's name. It will appear under the **Named Reroutes** category. The action is only visible within Blueprints that contain a matching Declaration.
+
+### Multiple Usages
+
+Multiple Usage nodes referencing the same Declaration are fully supported. Each Usage independently re-emits the Declaration's value.
+
+### Orphaned Usages
+
+If the Declaration is deleted, Usage nodes become orphaned. They display:
+- A **black title bar**
+- The label **"Invalid Named Reroute"**
+
+An orphaned Usage node will produce a **compile error** when the Blueprint is compiled. See [Recovery Options](#recovering-from-an-orphaned-usage) below.
+
+### Jump to Definition
+
+Double-clicking a Usage navigates to and selects the corresponding Declaration node, zooming the view to it — even if the Declaration is in a different graph within the same Blueprint.
 
 ---
 
 ## Context Menu Actions
 
-Each node type adds entries to the graph editor's right-click context menu under **Node Actions**.
-
 ### On a Reroute (Knot) Node
 
-| Action | Description |
-|---|---|
-| Convert to Named Reroute | Replaces the Knot node with a new Named Reroute Declaration, preserving all incoming and outgoing connections. If the Knot had outgoing links, a matching Usage node is placed immediately to the right and wired up. The Knot's pin type is resolved and applied to the new Declaration automatically. |
+| Action | Effect |
+|--------|--------|
+| **Convert to Named Reroute** | Replaces the standard Reroute node with a Declaration node (and optionally a Usage node if the reroute had outgoing connections), preserving all upstream and downstream connections. |
 
-### On a Named Reroute Declaration
+### On a Declaration Node
 
-| Action | Description |
-|---|---|
-| Select Named Reroute Usages | Opens the Blueprint's Find Results panel and searches for all Usage nodes that reference this Declaration by name. Results are scoped to the current Blueprint only. |
-| Create Reroute Usage | Spawns a new Usage node immediately to the right of the Declaration (offset by 144 units), already linked and typed. |
-| Convert to Reroute | Replaces this Declaration *and all its Usage nodes across all graphs* with a single standard Reroute (Knot) node placed at the Declaration's position. All incoming and outgoing connections from both the Declaration and every Usage are transferred to the new Knot. |
+| Action | Effect |
+|--------|--------|
+| **Select Named Reroute Usages** | Opens the Find Results panel filtered to all Usage nodes for this Declaration within the Blueprint. |
+| **Create Reroute Usage** | Spawns a new Usage node positioned adjacent to the Declaration. |
+| **Convert to Reroute** | Replaces this Declaration and all its Usage nodes with a single standard Reroute node, reconnecting all downstream consumers. |
 
-### On a Named Reroute Usage
+### On a Usage Node
 
-| Action | Description |
-|---|---|
-| Select Named Reroute Declaration | Navigates to the graph containing the paired Declaration, clears the current selection, selects the Declaration node, and zooms to fit it in view. Opens the correct graph tab automatically. |
-| Convert to Reroute | Same as the Declaration's "Convert to Reroute" if the Declaration still exists. If the Usage is orphaned (its Declaration was deleted), replaces only this Usage with a standard Reroute node, preserving its outgoing connections. |
-
----
-
-## Jump to Definition
-
-Both node types support Unreal Engine's standard **Jump to Definition** action (right-click menu or keyboard shortcut). The behavior is intentionally asymmetric:
-
-| Node | Behavior |
-|---|---|
-| Declaration | Opens the Find Results panel and searches for all Usage nodes referencing this Declaration by name — effectively "find all usages." Only available if at least one Usage node exists. |
-| Usage | Navigates directly to the Declaration node in whichever graph it lives in: opens the graph tab, selects the Declaration, and zooms to fit. Only available if the Declaration is valid. |
+| Action | Effect |
+|--------|--------|
+| **Select Named Reroute Declaration** | Navigates to and selects the corresponding Declaration node, even if it is in a different graph. |
+| **Convert to Reroute** | Converts the entire Declaration and all its Usages to a standard Reroute node. |
 
 ---
 
-## Type System
+## Compilation Behaviour
 
-Named Reroutes use Unreal's wildcard pin system. The pin type is resolved when a wire is connected to the Declaration's input or any Usage's output.
+Named Reroute nodes are transparent to the Blueprint compiler. The compiler sees the original source pin, not the reroute pair. This is achieved through `ExpandNode`:
 
-**Type propagation** works as follows:
-
-1. When the Declaration's input pin receives a connection, its output pin type is updated to match
-2. The resolved type is then pushed to **every Usage** node's output pin in the Blueprint
-3. Every node downstream of those Usage outputs is notified of the type change via `PinConnectionListChanged`
-
-If the Declaration's input is disconnected and no Usage outputs are connected, all pins reset to `Wildcard`.
+1. The Declaration traces its input chain **upstream** through Knots and other chained Declarations to find the first real source pin (`TraceToRealInput`).
+2. All consumers — whether connected directly to the Declaration's output or via Usage nodes — are **reconnected directly to that source pin** in the intermediate compilation graph.
+3. The structural input pin on each Usage node (the hidden link to the Declaration's output) is broken before compilation and never appears in the compiled result.
+4. If the input chain contains a **cycle**, compilation emits a warning and leaves those consumers disconnected.
+5. If a Declaration has execution pins connected, a passthrough `UK2Node_Knot` is inserted for the exec flow.
 
 ---
 
-## Behavior Reference
+## Recovering from an Orphaned Usage
 
-| Event | Affects | What Happens |
-|---|---|---|
-| **Rename Declaration** | All Usages | Name is validated for uniqueness (numeric suffix appended if needed). All Usage nodes reconstruct to update their displayed title. The Blueprint action database refreshes so the renamed Declaration appears correctly in action menus. |
-| **Recolor Declaration** | All Usages | All Usage nodes immediately notify their graph of a visual change, causing the title bar color to update in real time across every graph. |
-| **Delete Declaration** | All Usages | All Usage nodes have their Declaration pointer cleared and reconstruct, leaving them in an **"Invalid Named Reroute"** state. They display a black title bar and remain in the graph until manually deleted or converted. |
-| **Copy & Paste Declaration** | Pasted copy | The pasted Declaration receives a brand-new GUID, making it fully independent from the original. The name is also made unique. Co-pasted Usage nodes (pasted in the same operation) automatically adopt the new Declaration via their object reference — no manual re-linking required. |
-| **Copy & Paste Usage only** | Pasted copy | The pasted Usage retains its `DeclarationGuid` and resolves back to the original Declaration on the next reconstruct. It becomes an additional Usage of the same Declaration. |
-| **Undo / Redo** | Both | After any undo, Usage nodes re-resolve their Declaration from the stored GUID, reconnect the structural input pin, and propagate the pin type. Declaration nodes re-run type propagation to restore all Usage types. |
-| **Blueprint Recompile** | Both | During compilation, Usage nodes are transparent: they trace upstream through the Declaration's input chain (through Knot nodes and chained Declarations) to find the first real source pin, then reconnect all consumers to that pin directly before removing themselves. |
+If you accidentally deleted a Declaration:
+
+1. **Undo** (`Ctrl+Z`) the deletion to restore the Declaration and all connections.
+2. **Right-click** each orphaned Usage and choose **Convert to Reroute** to replace it individually with a standard Reroute node that preserves its downstream connections.
+3. **Delete** the orphaned Usage nodes if that wire path is no longer needed.
 
 ---
 
-## Action Menu Filtering
+## Scope and Cross-Graph Usage
 
-Usage node spawners only appear in a Blueprint's action menu if a matching Declaration (identified by GUID) exists somewhere in that Blueprint. This prevents stale entries from accumulating in the action panel after Declarations are deleted. The action database refreshes automatically whenever a Declaration is placed, renamed, or destroyed.
+Named Reroutes are scoped to a single Blueprint asset. Within that Blueprint, they work across **all graphs** — a Declaration in a function graph can have Usage nodes in the event graph, and vice versa. The Declaration search calls `Blueprint->GetAllGraphs()` which covers every graph in the asset.
 
----
-
-## Cross-Graph Usage
-
-Usage nodes can be placed in any graph within the same Blueprint — event graphs, function graphs, macro graphs, and Animation Blueprints. The Declaration is found by searching all graphs in the owning Blueprint via `GetAllGraphs` when resolving by GUID.
-
-> **Note:** Named Reroutes cannot span *across* different Blueprint assets. To share a value between Blueprints, use a Blueprint interface, function call, or variable.
-
----
-
-## Compiler Expansion
-
-During Blueprint compilation the Named Reroute system is fully transparent to the compiled output:
-
-1. The Usage node's hidden structural input pin is disconnected
-2. The compiler calls `TraceToRealInput()` on the Declaration, which walks upstream through Knot nodes and chained Declarations to find the first real (non-reroute) source pin
-3. All consumers of the Usage's output pin are reconnected directly to that real source pin
-4. The Usage node removes itself from the graph
-
-This means Named Reroutes have **zero compiled overhead** — they exist only in the editor graph and leave no trace in the compiled Blueprint bytecode.
-
----
-
-## Naming Rules
-
-> Declaration names must be unique **per Blueprint**, not per graph. Two Declarations in the same Blueprint cannot share a name even if they live in different function graphs. If you paste a Declaration whose name already exists, a numeric suffix is appended automatically (e.g., `Name` → `Name1`).
-
----
-
-## Orphaned Usage Nodes
-
-If a Declaration is deleted and its Usages are left behind, each Usage enters an invalid state:
-
-- Title bar turns **black**
-- Title text reads **"Invalid Named Reroute"**
-- The output pin resets to `Wildcard`
-- The node remains functional as a graph element (can be selected, moved, deleted)
-
-To recover:
-- **Undo** the Declaration deletion to restore the pair
-- **Right-click → Convert to Reroute** to replace the Usage with a standard Knot node (preserving its outgoing connections)
-- **Delete** the orphaned Usage nodes if they are no longer needed
-
----
-
-*Next: [Wire Animation](Settings-Wire-Animation)*
+They **cannot** be referenced from a different Blueprint asset. For cross-Blueprint value sharing, use Blueprint Interfaces, event dispatchers, or standard function calls.
