@@ -25,13 +25,13 @@ Gridline Blueprints is a purely editor-side Unreal Engine plugin that replaces t
 
 ## Quick Links
 
-- 📦 [Installation](Installation) — Install and enable the plugin
-- 🚀 [Quick Start](Quick-Start) — Get up and running in two minutes
-- 🎛️ [Features](Features) — Full settings reference
-- 🏷️ [Named Reroutes](Named-Reroutes) — Declaration and Usage node documentation
-- 🔧 [Architecture](Architecture) — Technical deep-dive
-- ✅ [Compatibility](Compatibility) — Supported graph types, engine versions, and platforms
-- ❓ [FAQ](FAQ) — Common questions and answers
+- ⊞ [Installation](Installation) — Install and enable the plugin
+- ▶ [Quick Start](Quick-Start) — Get up and running in two minutes
+- ≡ [Features](Features) — Full settings reference
+- ⬡ [Named Reroutes](Named-Reroutes) — Declaration and Usage node documentation
+- ◈ [Architecture](Architecture) — Technical deep-dive
+- ◉ [Compatibility](Compatibility) — Supported graph types, engine versions, and platforms
+- ? [FAQ](FAQ) — Common questions and answers
 
 ---
 
