@@ -74,12 +74,12 @@ Visual style of the wires — thickness, corner shape, and handling of tight ver
 
 When multiple wires share the same axis and overlap spatially, Wire Spacing offsets them perpendicular to their direction so each wire remains individually visible.
 
+<img align="right" src="https://github.com/user-attachments/assets/e595a0d0-3907-4b09-ab35-f4c830a893eb" alt="Wire-Spacing" width="340"/>
+
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Enable Wire Spacing** | `true` | Globally enable or disable the automatic parallel-wire offset pass. |
 | **Wire Spacing** | `16 px` | Pixel distance between adjacent parallel wire segments after spacing is applied. Range: 8–64 px. |
-
-<img align="right" src="https://github.com/user-attachments/assets/e595a0d0-3907-4b09-ab35-f4c830a893eb" alt="Wire-Spacing" width="340"/>
 
 ### How Spacing Works
 
