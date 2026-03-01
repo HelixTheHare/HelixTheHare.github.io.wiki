@@ -87,6 +87,8 @@ Spacing is applied in **two passes** — once after initial routing and once aft
 
 Wires sharing the same destination pin are excluded from spacing relative to each other — they are intentionally converging and should not be offset apart.
 
+<br clear="right"/>
+
 ---
 
 ## Node Avoidance
