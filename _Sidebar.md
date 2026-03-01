@@ -38,5 +38,3 @@
 
 **Support**
 - [FAQ](FAQ)
-
----
