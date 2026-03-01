@@ -70,7 +70,7 @@ The geometric style used to render the corner curve. All three styles use the sa
 | **Range** | 2-16 |
 | **Condition** | Only visible when *Corner Size* > 0 |
 
-A multiplier that determines when a vertical segment is considered too short for normal corner rendering. If a vertical segment's length is less than **Corner Size × this value**, the entire segment — both corners included — is replaced with the style set in **Short Vertical Style** instead.
+A multiplier that determines when a vertical segment is considered too short for normal corner rendering. If a vertical segment's length is less than **Corner Size × this value**, the entire segment — both corners included — is replaced with the style set in **Tight Turn Style** instead.
 
 For example, with a Corner Size of 8 and a threshold of 2.0, any vertical segment shorter than 16 px is treated as a tight turn.
 
