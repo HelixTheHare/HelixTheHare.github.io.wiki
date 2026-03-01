@@ -67,6 +67,7 @@ The routing style used for wires that fall below Short Wire Threshold.
 |---|---|
 | **`Spline`** | Uses a standard Bézier spline between the two pins — the same curved style as Unreal's default wire renderer. Produces a smooth, natural look for tight connections. (_Default_) |
 | **`Straight`** | Draws a single direct line between the output and input pins. Minimal and precise; best suited for adjacent nodes where there is no visual ambiguity. |
+| **`Ortho`** | Routes the wire using right-angle segments — a short horizontal stub from each pin, joined by a vertical segment. Mirrors the full orthogonal routing style but scaled for short distances. |
 
 ---
 
