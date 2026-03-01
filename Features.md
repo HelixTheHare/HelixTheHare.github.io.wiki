@@ -79,13 +79,13 @@ When multiple wires share the same axis and overlap spatially, Wire Spacing offs
 | **Enable Wire Spacing** | `true` | Globally enable or disable the automatic parallel-wire offset pass. |
 | **Wire Spacing** | `16 px` | Pixel distance between adjacent parallel wire segments after spacing is applied. Range: 8–64 px. |
 
+<img align="right" src="https://github.com/user-attachments/assets/e595a0d0-3907-4b09-ab35-f4c830a893eb" alt="Wire-Spacing" width="340"/>
+
 ### How Spacing Works
 
 Spacing is applied in **two passes** — once after initial routing and once after node avoidance — so freshly rerouted wires are also spaced correctly. Wires are grouped using a union-find algorithm on overlapping segments. Within each group, sort order is determined by source position to keep the visual arrangement consistent.
 
 Wires sharing the same destination pin are excluded from spacing relative to each other — they are intentionally converging and should not be offset apart.
-
-<img align="right" src="https://github.com/user-attachments/assets/e595a0d0-3907-4b09-ab35-f4c830a893eb" alt="Wire-Spacing" width="340"/>
 
 ---
 
