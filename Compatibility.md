@@ -67,12 +67,6 @@ These systems do not share any code or conflict at the API level. Both can be us
 
 **Known behaviour:** After Blueprint Assist reformats a graph (repositioning nodes), wire spacing may appear slightly misaligned until the graph re-renders. This resolves itself on the next draw pass — typically the next time you interact with the graph. There are no known hard conflicts or crashes.
 
-### Standard Reroute Nodes
-
-**Status: Fully Compatible**
-
-Standard Reroute (Knot) nodes work exactly as expected with all orthogonal routing features including wire spacing, node avoidance, and hidden reroute rendering.
-
 ### Other Editor Plugins
 
 Plugins that operate on node layout, Blueprint compilation, or Blueprint graph tooling are generally compatible because Gridline Blueprints only hooks into the **pin connection drawing factory** (`FGraphPanelPinConnectionFactory`) and the **node widget factory** (`FGraphPanelNodeFactory`). These are additive registration points that do not replace or interfere with other plugins using the same extension mechanisms, provided no other plugin registers a conflicting factory for the same schema types.
