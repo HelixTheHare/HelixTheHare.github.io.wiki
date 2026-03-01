@@ -24,11 +24,11 @@ Gridline Blueprints replaces Unreal Engine's default spline wire renderer in Blu
 ### ◈ Orthogonal Routing
 All wires snap to right-angle paths. Vertical and horizontal segments are routed intelligently based on pin positions. No more diagonal spaghetti crossing the graph.
 
-### ⬚ Node Avoidance
-Wires automatically detect and route around nodes that sit in their path. Both **Simple** (horizontal segment shift) and **Complex** (full multi-segment reroute) avoidance styles are available.
-
 ### ⟺ Wire Spacing
 Parallel wires running on the same axis are automatically spread apart to eliminate visual overlap and make individual wires easy to trace.
+
+### ⬚ Node Avoidance
+Wires automatically detect and route around nodes that sit in their path. Both **Simple** (horizontal segment shift) and **Complex** (full multi-segment reroute) avoidance styles are available.
 
 ### ✕ Junction Markers
 Where two wires cross without connecting, a clear visual indicator is drawn. Choose from **Break** (gap), **Jump** (arc), **Ring** (outline circle), or **Disc** (filled circle).
