@@ -8,14 +8,14 @@ Supported graph types, engine versions, platforms, and third-party plugin intero
 
 | Graph Type | Status | Notes |
 |------------|--------|-------|
-| Blueprint Event Graph | ✅ Supported | Full orthogonal routing and all features. |
-| Blueprint Function Graph | ✅ Supported | Full orthogonal routing and all features. |
-| Blueprint Macro Graph | ✅ Supported | Full orthogonal routing and all features. |
-| Animation Blueprint (AnimGraph) | ✅ Supported | Can be toggled independently via **Enable for Animation Graphs**. |
-| Material Graph | ❌ Not Supported | Uses `UMaterialGraphSchema` — the plugin's factory returns `nullptr` for this schema. |
-| Niagara Graph | ❌ Not Supported | Uses a Niagara-specific schema — unaffected by this plugin. |
-| PCG Graph | ❌ Not Supported | Uses a PCG-specific schema — unaffected by this plugin. |
-| Control Rig Graph | ❌ Not Supported | Uses its own schema — unaffected by this plugin. |
+| Blueprint Event Graph | ✓ Supported | Full orthogonal routing and all features. |
+| Blueprint Function Graph | ✓ Supported | Full orthogonal routing and all features. |
+| Blueprint Macro Graph | ✓ Supported | Full orthogonal routing and all features. |
+| Animation Blueprint (AnimGraph) | ✓ Supported | Can be toggled independently via **Enable for Animation Graphs**. |
+| Material Graph | ✗ Not Supported | Uses `UMaterialGraphSchema` — the plugin's factory returns `nullptr` for this schema. |
+| Niagara Graph | ✗ Not Supported | Uses a Niagara-specific schema — unaffected by this plugin. |
+| PCG Graph | ✗ Not Supported | Uses a PCG-specific schema — unaffected by this plugin. |
+| Control Rig Graph | ✗ Not Supported | Uses its own schema — unaffected by this plugin. |
 
 The connection factory explicitly checks for `UEdGraphSchema_K2` and `UAnimationGraphSchema` and returns `nullptr` for all other schema types, ensuring complete isolation from unsupported editors.
 
@@ -25,9 +25,9 @@ The connection factory explicitly checks for `UEdGraphSchema_K2` and `UAnimation
 
 | Version | Status | Notes |
 |---------|--------|-------|
-| UE 5.7 | ✅ Fully Supported | Full feature set including Slice Line API integration. |
-| UE 5.6 | ✅ Supported | Full feature set. Slice Line conditional block is compiled out. |
-| UE 5.5 and below | ❌ Not Supported | Not tested or distributed for these versions. |
+| UE 5.7 | ✓ Fully Supported | Full feature set including Slice Line API integration. |
+| UE 5.6 | ✓ Supported | Full feature set. Slice Line conditional block is compiled out. |
+| UE 5.5 and below | ✗ Not Supported | Not tested or distributed for these versions. |
 
 ### UE 5.7-Specific Features
 
@@ -43,10 +43,10 @@ The plugin's `PlatformAllowList` in `GridlineBlueprints.uplugin` specifies edito
 
 | Platform | Status |
 |----------|--------|
-| Windows 64-bit | ✅ Supported |
-| macOS | ✅ Supported |
-| Linux | ✅ Supported |
-| Packaged / Shipped Build (any platform) | ✅ Excluded by design — zero footprint |
+| Windows 64-bit | ✓ Supported |
+| macOS | ✓ Supported |
+| Linux | ✓ Supported |
+| Packaged / Shipped Build (any platform) | ✓ Excluded by design — zero footprint |
 
 Because the module type is `UncookedOnly`, the plugin is **never compiled into a packaged build** regardless of target platform. There is no runtime component and no runtime performance cost.
 
