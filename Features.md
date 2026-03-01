@@ -72,6 +72,8 @@ Visual style of the wires — thickness, corner shape, and handling of tight ver
 
 ## Wire Spacing
 
+<table><tr><td>
+
 When multiple wires share the same axis and overlap spatially, Wire Spacing offsets them perpendicular to their direction so each wire remains individually visible.
 
 | Setting | Default | Description |
@@ -85,9 +87,11 @@ Spacing is applied in **two passes** — once after initial routing and once aft
 
 Wires sharing the same destination pin are excluded from spacing relative to each other — they are intentionally converging and should not be offset apart.
 
+</td><td>
+
 ![Wire-Spacing](https://github.com/user-attachments/assets/e595a0d0-3907-4b09-ab35-f4c830a893eb)
 
----
+</td></tr></table>
 
 ## Node Avoidance
 
