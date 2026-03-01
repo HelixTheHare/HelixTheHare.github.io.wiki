@@ -108,6 +108,10 @@ Node Avoidance detects when a wire's routable segments pass through an unrelated
 
 ---
 
+![Node-Avoidance](https://github.com/user-attachments/assets/abc7fdff-9b0d-428e-bb01-8e0f23088a34)
+
+---
+
 ## Junctions
 
 Where a horizontal wire crosses a vertical wire from a different connection, a junction indicator is drawn to make the crossing visually unambiguous.
@@ -127,10 +131,9 @@ Where a horizontal wire crosses a vertical wire from a different connection, a j
 | `Ring` | An open circle outline is drawn centered at the crossing point. |
 | `Disc` | A filled circle is drawn centered at the crossing point. |
 
-### Notes
+---
 
-- Junctions are **never** drawn between two wires that share a source or destination pin — only genuine crossings from unrelated connections produce an indicator.
-- Spatial bucketing is used internally to keep junction detection efficient even in large graphs.
+![Junction-Style](https://github.com/user-attachments/assets/ea6a50b3-620d-4353-8518-1acd02c7f87d)
 
 ---
 
@@ -147,6 +150,12 @@ Animated indicators travel along wires to show the direction of data flow. Flow 
 | **Animation Speed** | `192 px/s` | Travel speed of animated elements in pixels per second at 1:1 zoom. Range: 32–512 px/s. |
 | **Animation Size** | `0.2×` | Size of each animated element relative to the wire thickness. Range: 0.1–1.0. |
 | **Pulse Brightness** | `1.5×` | Brightness multiplier for the Pulse style glow. Values above `1.0` create an overdriven glow effect. Only shown when Animation Style is `Pulse`. Range: 0.5–3.0. |
+
+---
+
+![Flow-Animation](https://github.com/user-attachments/assets/d31ef670-2b98-46b9-b07c-3ff21941fa6b)
+
+---
 
 ### Animated Wire Types Reference
 
