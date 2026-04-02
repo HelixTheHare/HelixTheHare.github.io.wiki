@@ -14,10 +14,10 @@ Rather than replacing Unreal's built-in search, Fuzzy Search *pre-enriches* the 
 
 For each spawner, the system tokenizes the display name into lowercase alpha-numeric words and generates:
 
-- **Spaceless concatenation** — e.g. `GetPlayerController` → `getplayercontroller`
-- **Acronym** — e.g. `GetPlayerController` → `gpc`
-- **Adjacent transpositions** — all single character swap variants
-- **Single deletions** — all variants with one character removed (tolerates mistyped letters)
+- **Spaceless concatenation**m e.g. `GetPlayerController` → `getplayercontroller`
+- **Acronym**, e.g. `GetPlayerController` → `gpc`
+- **Adjacent transpositions**, all single character swap variants
+- **Single deletions**, all variants with one character removed (tolerates mistyped letters)
 
 ### Batch Processing
 
@@ -57,7 +57,7 @@ The Recent Nodes feature listens to `UEdGraph::OnGraphChanged` across all open B
 
 ## How Fuzzy Search Works Internally
 
-> Unreal's Blueprint context menu search operates directly on the `Keywords` field of each `UBlueprintNodeSpawner`. Hooking the search UI would require either modifying engine source or re-implementing the entire search pipeline. By pre-enriching keywords at startup, Gridline Fuzzy Search integrates with Unreal's existing search at zero per-keystroke cost — the engine's standard substring matching does the rest.
+> Unreal's Blueprint context menu search operates directly on the `Keywords` field of each `UBlueprintNodeSpawner`. Hooking the search UI would require either modifying engine source or re-implementing the entire search pipeline. By pre-enriching keywords at startup, Gridline Fuzzy Search integrates with Unreal's existing search at zero per-keystroke cost, the engine's standard substring matching does the rest.
 
 ---
 
