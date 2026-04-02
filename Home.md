@@ -2,7 +2,7 @@
 
 **Gridline Blueprints** is a FAB marketplace plugin for Unreal Engine that replaces the default spline wire rendering with a fully orthogonal routing system, adds intelligent node alignment, upgrades the Blueprint context menu with fuzzy search, and extends Named Reroute node rendering.
 
-> **Editor-only plugin.** Zero runtime overhead — never compiled into packaged builds.
+> **Editor-only plugin.** Zero runtime overhead - never compiled into packaged builds.
 
 ---
 
