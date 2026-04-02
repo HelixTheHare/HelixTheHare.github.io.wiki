@@ -1,49 +1,30 @@
-# ⬡ Gridline Blueprints
-
-> **Orthogonal wire routing for Blueprint and Animation graph editors. Cleaner graphs. Fewer crossings. Zero runtime cost.**
-
-Gridline Blueprints is a purely editor-side Unreal Engine plugin that replaces the default curved splines in Blueprint and Animation graphs with precise orthogonal (right-angle) wires, and adds a full suite of visual quality-of-life features on top.
-
+Gridline Blueprints
+Gridline Blueprints is a FAB marketplace plugin for Unreal Engine that replaces the default spline wire rendering with a fully orthogonal routing system, adds intelligent node alignment, upgrades the Blueprint context menu with fuzzy search, and extends Named Reroute node rendering.
+> **Editor-only plugin.** Zero runtime overhead — never compiled into packaged builds.
 ---
-
-## Feature Overview
-
-| Feature | Description |
-|---------|-------------|
-| **Orthogonal Routing** | All wires route with horizontal and vertical segments, matching the visual discipline of professional schematic and logic editors. |
-| **Wire Spacing** | Overlapping parallel wires are automatically offset so every wire remains individually visible and selectable. |
-| **Node Avoidance** | Wires detect and route around unrelated nodes using either a simple segment shift or a full complex detour. |
-| **U-Turn Routing** | When a destination node sits to the left of its source, the plugin automatically generates a clean U-turn path above or below both nodes. |
-| **Corner Styles** | Choose between Eased (Bézier), Fillet (quarter-circle), or Chamfer (diagonal cut) corner rendering. |
-| **Junctions** | Visual indicators (Break, Jump, Ring, or Disc) appear wherever wires from different connections cross. |
-| **Flow Animation** | Optional Dot or Pulse animations travel along wires to visualise data flow direction. |
-| **Hidden Reroute Nodes** | Fully-connected Reroute nodes can be hidden along the wire and revealed on hover. |
-| **Named Reroutes** | Declaration and Usage node pairs let you label a wire value once and reference it anywhere in the same Blueprint. |
-| **Zero Runtime Impact** | The module type is `UncookedOnly`. It is stripped entirely from packaged builds. |
-
+Modules
+Module	Description
+Wire Routing	Orthogonal wire routing with corners, U-turns, wire spacing, node avoidance, junctions, and flow animation
+Named Reroutes	Visual bridging between Named Reroute declaration and usage nodes with inline labels
+Context Menu	Fuzzy node search, auto-expanding categories, resizable menu, and recent node history
+Node Alignment	One-key graph alignment for execution trees, data chains, and branches
 ---
-
-## Quick Links
-
-- ⊞ [Installation](Installation) — Install and enable the plugin
-- △ [Quick Start](Quick-Start) — Get up and running in two minutes
-- ≡ [Features](Features) — Full settings reference
-- ◈ [Named Reroutes](Named-Reroutes) — Declaration and Usage node documentation
-- ⌬ [Architecture](Architecture) — Technical deep-dive
-- ⊡ [Compatibility](Compatibility) — Supported graph types, engine versions, and platforms
-- ? [FAQ](FAQ) — Common questions and answers
-
+Quick Links
+Installation
+Wire Routing
+Named Reroutes
+Context Menu
+Node Alignment
+Architecture
+Compatibility
+FAQ
 ---
-
-## At a Glance
-
-- **Plugin Type:** Editor Only (`UncookedOnly`)
-- **Supported Engines:** UE 5.6, UE 5.7
-- **Supported Platforms (Editor):** Win64, macOS, Linux
-- **Settings Location:** Edit → Project Settings → Plugins → Gridline Blueprints
-- **Created by:** HelixTheHare
-
+At a Glance
+0ms runtime cost
+4 independent modules
+50+ configurable settings
+Supports Windows, macOS, and Linux editor targets
+Compatible with Unreal Engine 5.6 and 5.7
+Works alongside Blueprint Assist
 ---
-
-## Acknowledgements
-A huge thank you to gnat and RabbitBig for their invaluable help beta testing Gridline Blueprints. Your feedback and patience in tracking down bugs and suggesting new features made this plugin what it is.
+Copyright © 2026 HelixTheHare. Unreal Engine is a trademark of Epic Games, Inc. Gridline Blueprints is an independent plugin and is not affiliated with or endorsed by Epic Games.
