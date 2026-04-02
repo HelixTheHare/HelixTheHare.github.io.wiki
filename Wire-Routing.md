@@ -1,4 +1,25 @@
-# Wire Routing
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Wire Routing</h1>
+<p>The <strong>Wire Routing</strong> module replaces Unreal's default spline connections with a fully orthogonal (right-angle) routing system. Wires are processed through an ordered pipeline of independent phases, each of which can be configured or disabled independently.</p>
+<hr>
+<h2>Routing Pipeline</h2>
+<p>Every frame, each wire passes sequentially through the following phases. Phases operate on the wire's segment array in-place, allowing later phases to build on earlier corrections.</p>
+
+Phase | Description
+-- | --
+Basic Path | Generate a 3-segment H-V-H orthogonal path from source to destination pins
+U-Turn Resolution | Detect backward wires and convert to 5-segment U-turn paths
+Wire Spacing | Offset parallel overlapping segments and convert eligible wires to U-turns
+Node Avoidance | Reroute segments around unrelated nodes using Simple or Complex strategy
+Corner Processing | Apply Fillet / Eased / Chamfer corners and handle tight-turn segments
+Junction Phase | Detect T-intersections and insert visual Break / Jump / Ring / Disc markers
+
+
+<hr>
+<p><em>Back to <a href="https://claude.ai/chat/Home">Home</a></em></p></body></html><!--EndFragment-->
+</body>
+</html># Wire Routing
 
 The **Wire Routing** module replaces Unreal's default spline connections with a fully orthogonal (right-angle) routing system. Wires are processed through an ordered pipeline of independent phases, each of which can be configured or disabled independently.
 
@@ -84,9 +105,9 @@ Corners replace the sharp right-angle bends of raw orthogonal routing with smoot
 
 ## Wire Spacing Settings
 
-When multiple wires travel in parallel along the same axis, they naturally overlap and become indistinguishable. Wire Spacing detects these overlapping segments and offsets them so each wire is individually visible. This phase also converts eligible standard paths to U-turn paths when spacing pushes them out of range.
+<img align="right" width="380" src="https://github.com/user-attachments/assets/5051f00e-2687-4510-afd3-17d5b249e64e" alt="Wire-Spacing-Full"/>
 
-![Wire-Spacing-Full](https://github.com/user-attachments/assets/5051f00e-2687-4510-afd3-17d5b249e64e)
+When multiple wires travel in parallel along the same axis, they naturally overlap and become indistinguishable. Wire Spacing detects these overlapping segments and offsets them so each wire is individually visible. This phase also converts eligible standard paths to U-turn paths when spacing pushes them out of range.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -94,6 +115,8 @@ When multiple wires travel in parallel along the same axis, they naturally overl
 | **Wire Spacing** | `int32` [8–64] | `16` | The pixel distance between adjacent parallel wire segments. 16px is a good balance at 1:1 zoom. |
 | **Space Shared Source Wires** | `bool` | `false` | When enabled, wires that share the same output pin are spaced apart. |
 | **Space Shared Destination Wires** | `bool` | `false` | When enabled, wires that share the same input pin are spaced apart. |
+
+<br clear="right"/>
 
 ---
 
@@ -143,4 +166,4 @@ Flow animation renders moving indicators along wires to show data flow direction
 
 ---
 
-*Back to [Home](Home)*
+*Back to [[Home](https://claude.ai/chat/Home)](Home)*
