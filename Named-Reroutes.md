@@ -6,7 +6,7 @@ The **Named Reroutes** module extends Unreal's built-in Named Reroute nodes to w
 
 ## Named Reroute Bridging
 
-When a Named Reroute Declaration and its Usage counterpart are both present in the graph, the drawing policy collects bridge information (input and output positions, connection parameters, layer IDs) per reroute node and draws a seamless wire across the gap — suppressing the node widget entirely while retaining full interactivity on hover. The named label is displayed **inline along the bridge wire**.
+When a Named Reroute Declaration and its Usage counterpart are both present in the graph, the drawing policy collects bridge information (input and output positions, connection parameters, layer IDs) per reroute node and draws a seamless wire across the gap, suppressing the node widget entirely while retaining full interactivity on hover. The named label is displayed **inline along the bridge wire**.
 
 > **Implementation note:** `UK2Node_NamedRerouteDeclaration` nodes and their Usage counterparts are both detected. The bridge system stores per-node input/output position data accumulated during the initial `DrawConnection` pass, then resolved during the final segment draw.
 
