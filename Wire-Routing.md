@@ -69,7 +69,7 @@ Very short wires — where source and destination pins are close together — be
 
 Corners replace the sharp right-angle bends of raw orthogonal routing with smoothed curves or cuts, applied during the *Corner Processing Phase*.
 
-![Corners Demo](images/corners.gif)
+![Corner-Style](https://github.com/user-attachments/assets/8f3467cf-926b-44e5-a6c1-7b7b052fc598)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -86,7 +86,7 @@ Corners replace the sharp right-angle bends of raw orthogonal routing with smoot
 
 When multiple wires travel in parallel along the same axis, they naturally overlap and become indistinguishable. Wire Spacing detects these overlapping segments and offsets them so each wire is individually visible. This phase also converts eligible standard paths to U-turn paths when spacing pushes them out of range.
 
-![Wire Spacing Demo](images/wire-spacing.gif)
+![Wire-Spacing-Full](https://github.com/user-attachments/assets/5051f00e-2687-4510-afd3-17d5b249e64e)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -101,7 +101,7 @@ When multiple wires travel in parallel along the same axis, they naturally overl
 
 Node Avoidance detects when a wire segment passes through an unrelated node's bounds and reroutes it around the obstacle. Source and destination nodes are always allowed to be crossed. Comment nodes are also excluded.
 
-![Node Avoidance Demo](images/node-avoidance.gif)
+![Node-Avoidance](https://github.com/user-attachments/assets/4144eada-b4a6-4559-a69a-ebba9f86a739)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -115,7 +115,7 @@ Node Avoidance detects when a wire segment passes through an unrelated node's bo
 
 When a horizontal wire crosses a vertical wire from a different connection, the Junction phase draws a visual indicator at the intersection. Junctions are never drawn for wires that share a pin. The phase uses spatial bucketing (64px buckets) for efficient O(n) intersection detection.
 
-![Junctions Demo](images/junctions.gif)
+![Junction-Style](https://github.com/user-attachments/assets/16010416-2ee4-462f-93e0-9c8e5246044c)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -129,7 +129,7 @@ When a horizontal wire crosses a vertical wire from a different connection, the 
 
 Flow animation renders moving indicators along wires to show data flow direction — useful when presenting graphs or debugging complex wiring.
 
-![Flow Animation Demo](images/flow-animation.gif)
+![Flow-Animation](https://github.com/user-attachments/assets/6e184439-b873-410f-9471-ae446eb7c3c7)
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
