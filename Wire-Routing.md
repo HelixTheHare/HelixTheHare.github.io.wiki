@@ -76,7 +76,7 @@ A U-turn occurs when a wire's destination pin is to the *left* of its source pin
 
 ## Short Wire Settings
 
-Very short wires — where source and destination pins are close together — benefit from a different routing strategy. Fully orthogonal paths can look awkward or produce very tight corners in this case.
+Very short wires, where source and destination pins are close together, benefit from a different routing strategy. Fully orthogonal paths can look awkward or produce very tight corners in this case.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -95,7 +95,7 @@ Corners replace the sharp right-angle bends of raw orthogonal routing with smoot
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **Corner Size** | `int32` [0–32] | `8` | The radius (in pixels) of corner smoothing. 0 produces perfectly sharp right angles. Automatically clamped to be ≤ Pin Length. |
-| **Corner Style** | `enum` (`Eased`, `Fillet`, `Chamfer`) | `Fillet` | *Eased*: cubic Bézier arc approximating a circular arc. *Fillet*: true quarter-circle arc. *Chamfer*: a straight diagonal cut — angular, engineering-style. |
+| **Corner Style** | `enum` (`Eased`, `Fillet`, `Chamfer`) | `Fillet` | *Eased*: cubic Bézier arc approximating a circular arc. *Fillet*: true quarter-circle arc. *Chamfer*: a straight diagonal cut, angular, engineering-style. |
 | **Enable Tight Turn Handling** | `bool` | `false` | Activates special rendering for vertical segments too short to fit standard corners at both ends. |
 | **Tight Turn Threshold** | `float` [2–16] | `2.0` | Vertical segments shorter than `Corner Size × Threshold` are treated as tight turns. |
 | **Tight Turn Style** | `enum` (`Spline`, `Straight`) | `Spline` | *Spline*: smooth cubic Bézier for the tight segment. *Straight*: direct diagonal line. |
@@ -129,7 +129,7 @@ Node Avoidance detects when a wire segment passes through an unrelated node's bo
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **Enable Node Avoidance** | `bool` | `true` | Enables automatic rerouting around unrelated nodes. |
-| **Node Avoidance Style** | `enum` (`Simple`, `Complex`) | `Complex` | *Simple*: shifts the vertical segment sideways — fast but only handles single-obstacle scenarios. *Complex*: iteratively inserts detour segments around each obstacle, handling multiple stacked or offset nodes. |
+| **Node Avoidance Style** | `enum` (`Simple`, `Complex`) | `Complex` | *Simple*: shifts the vertical segment sideways, fast but only handles single-obstacle scenarios. *Complex*: iteratively inserts detour segments around each obstacle, handling multiple stacked or offset nodes. |
 | **Node Avoidance Padding** | `int32` [0–64] | `16` | Minimum pixel clearance maintained between the rerouted wire and the edges of any obstacle node. |
 
 ---
@@ -143,14 +143,14 @@ When a horizontal wire crosses a vertical wire from a different connection, the 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **Enable Junctions** | `bool` | `true` | Enables junction indicators at wire crossing points. Without this, crossing wires are visually ambiguous. |
-| **Junction Style** | `enum` (`Break`, `Jump`, `Ring`, `Disc`) | `Jump` | *Break*: a gap in the horizontal wire — classic PCB style. *Jump*: a small arc over the crossing — schematic style. *Ring*: a circle outline at the intersection. *Disc*: a filled circle — highest visibility. |
+| **Junction Style** | `enum` (`Break`, `Jump`, `Ring`, `Disc`) | `Jump` | *Break*: a gap in the horizontal wire, classic PCB style. *Jump*: a small arc over the crossing, schematic style. *Ring*: a circle outline at the intersection. *Disc*: a filled circle, highest visibility. |
 | **Junction Size** | `int32` [8–32] | `12` | Diameter in pixels of the junction indicator. 12px is clearly visible at 1:1 zoom without being overwhelming. |
 
 ---
 
 ## Flow Animation Settings
 
-Flow animation renders moving indicators along wires to show data flow direction — useful when presenting graphs or debugging complex wiring.
+Flow animation renders moving indicators along wires to show data flow direction, useful when presenting graphs or debugging complex wiring.
 
 ![Flow-Animation](https://github.com/user-attachments/assets/6e184439-b873-410f-9471-ae446eb7c3c7)
 
