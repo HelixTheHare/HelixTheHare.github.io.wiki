@@ -32,7 +32,7 @@ Manages a list of `IGridlineFeature` instances, each activated by its own `IsEna
 ### GridlineBlueprints (Root)
 **Type:** Plugin Descriptor
 
-The `.uplugin` descriptor that declares all sub-modules, author metadata, version information, and marketplace categorization. Contains no runtime code — all functionality lives in the child modules.
+The `.uplugin` descriptor that declares all sub-modules, author metadata, version information, and marketplace categorization. Contains no runtime code, all functionality lives in the child modules.
 
 ---
 
