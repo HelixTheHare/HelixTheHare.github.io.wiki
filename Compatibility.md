@@ -11,11 +11,8 @@ Gridline Blueprints is an **Editor-only plugin**. It does not affect packaged ga
 | Graph Type | Supported |
 |-----------|-----------|
 | Blueprint event graphs | ✓ |
-| Function editors | ✓ |
-| Macro libraries | ✓ |
 | Animation Blueprint graphs | ✓ |
-| Animation Blueprint state machines | ✓ |
-| Animation Blueprint blend graphs | ✓ |
+| Material Blueprint graphs | ✓ |
 
 All three Gridline modules (Wire Routing, Node Alignment, Context Menu) work in both Blueprint and Animation Blueprint editors.
 
@@ -25,8 +22,10 @@ All three Gridline modules (Wire Routing, Node Alignment, Context Menu) work in 
 
 | Version | Status |
 |---------|--------|
-| Unreal Engine 5.6 | ✓ Fully supported. The plugin targets the 5.6 public API surface. |
-| Unreal Engine 5.7 | ✓ Fully supported and tested against the 5.7 release. |
+| Unreal Engine 5.6 | ✓ |
+| Unreal Engine 5.7 | ✓ |
+| Unreal Engine 5.8 | ✓ |
+
 
 ---
 
@@ -34,9 +33,9 @@ All three Gridline modules (Wire Routing, Node Alignment, Context Menu) work in 
 
 | Platform | Status |
 |----------|--------|
-| Windows | ✓ Win64 development and shipping editor targets fully supported. |
-| macOS | ✓ Mac editor targets supported. ARM (Apple Silicon) and x64. |
-| Linux | ✓ Linux editor targets supported for development pipelines. |
+| Windows | ✓ |
+| macOS | ✓ |
+| Linux | ✓ |
 
 ---
 
