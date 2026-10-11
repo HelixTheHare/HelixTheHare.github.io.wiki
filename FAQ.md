@@ -50,10 +50,4 @@ Yes. Pressing the Alignment Keybind (`F` by default) expands your selection thro
 
 ---
 
-### Are there plans to support other graph editors (Material, Sound, etc.)?
-
-Currently Gridline Blueprints targets Blueprint and Animation Blueprint graph editors. The architecture is designed with extensibility in mind, the `IsEnabledForCurrentGraph` check in the drawing policy could be extended for other graph types in future updates. Follow the FAB listing for update notes.
-
----
-
 *Back to [Home](Home)*
